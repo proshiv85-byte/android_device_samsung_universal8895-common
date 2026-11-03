@@ -39,6 +39,7 @@ $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
 TARGET_SCREEN_DENSITY := 480
 # Mali gralloc blob only provides mapper/allocator 2.0
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
+$(call soong_config_set_bool,libion,legacy_impl,true)
 
 # Fingerprint
 TARGET_SEC_FP_HAS_FINGERPRINT_GESTURES := true
@@ -74,9 +75,11 @@ TARGET_2ND_CPU_VARIANT := cortex-a53.a57
 
 # Boot image
 # S-Boot needs a Samsung DTBH dt.img appended to a v0 boot image, with its size
-# in header offset 40 (where AOSP's mkbootimg writes header_version). AOSP builds
-# a plain v0 boot.img; tools/mkbootimg_dtbh.py then injects the DTBH image.
+# in header offset 40 (where AOSP's mkbootimg writes header_version).
+# bootimg.mk builds the v0 boot.img and injects BOARD_PREBUILT_DTBH_IMAGE.
 BOARD_BOOT_HEADER_VERSION := 0
+BOARD_CUSTOM_BOOTIMG_MK := $(COMMON_PATH)/bootimg.mk
+BOARD_COPY_BOOT_IMAGE_TO_TARGET_FILES := true
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100
 BOARD_KERNEL_BASE := 0x10000000
 BOARD_KERNEL_PAGESIZE := 2048
