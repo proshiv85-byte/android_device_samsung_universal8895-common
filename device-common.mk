@@ -269,7 +269,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     Iwlan \
     QualifiedNetworksService \
-    PhhIms \
     CarrierConfigOverlay
 
 PRODUCT_PROPERTY_OVERRIDES += \
