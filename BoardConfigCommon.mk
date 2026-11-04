@@ -110,6 +110,9 @@ TARGET_COPY_OUT_VENDOR := vendor
 # HIDDEN (Samsung preload, sda22) is used as /metadata (aconfig flag storage etc.)
 BOARD_USES_METADATA_PARTITION := true
 TARGET_NO_RECOVERY := true
+# No recovery image is built (TWRP is used), so point the OTA tooling at the
+# device fstab explicitly; without it build_ota_package is false and bacon fails.
+TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/ramdisk/etc/fstab.samsungexynos8895
 
 # Manifest
 PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
